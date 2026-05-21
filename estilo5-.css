@@ -1,21 +1,45 @@
-*{
+// Seleção de elementos (Capturando elementos do HTML para o JS)
+const sessaoLogin = document.querySelector("#sessao-login");//Seção de login inteira
+const painelControle = document.querySelector("#painel-controle");//Dashboard
+const formulario = document.querySelector("#formulario-login");//Form de login
+const imagemProduto = document.querySelector("#foto-produto");//A tag <img> do produto
+const campoStatus = document.querySelector("#status-sistema");//Div para mensagens de feedback
+
+// Banco de Dados Local (Simulado imagens para o Slideshow)
+const listaImagens = [
+    "https://picsum.photos/id/1/500/350", //Imagem 0
+    "https://picsum.photos/id/2/500/350", //Imagem 1
+    "https://picsum.photos/id/3/500/350", //Imagem 2
+];
+
+let ponteiroImagem = 0; //Variável que controla qual imagem está ativa no momento
+
+//Validação de formulário e login
+//Adicionamos um escutador de ´submit´ no formulário
+formulario.addEventListener("submit",function(evento){
+    evento.preventDefault(); //Impede que a página recarregue ao clicar no botão 
+})
+
+
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Arial', sans-serif;
+    font-family: 'Arial',sans-serif;
 }
 
-body{
+body {
     background-color: #f4f4f9;
     color: #333;
 }
 
-/* classe ultilitária para esconder elementos via js */
-.oculto{
+/*Classe utilitária para esconder elementos via JS */
+.oculto {
     display: none !important;
 }
 
-.container-flex{
+.container-flex {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,8 +48,8 @@ body{
     flex-wrap: wrap;
 }
 
-/* estilização do Card de login */
-.card-login{
+/* Estilização do Card de login */
+.card-login {
     background: white;
     padding: 30px;
     border-radius: 10px;
@@ -34,7 +58,7 @@ body{
     text-align: center;
 }
 
-.card-login input{
+.card-login input {
     width: 100%;
     padding: 10px;
     margin: 10px 0;
@@ -42,7 +66,7 @@ body{
     border-radius: 5px;
 }
 
-.card-login button{
+.card-login button {
     width: 100%;
     padding: 10px;
     background: #27ae60;
@@ -52,8 +76,8 @@ body{
     border-radius: 5px;
 }
 
-/* dashboard */
-.topo-dashboard{
+/* Dashboard */
+.topo-dashboard {
     background: #2c3e50;
     color: white;
     padding: 20px;
@@ -61,8 +85,7 @@ body{
     justify-content: space-between;
     align-items: center;
 }
-
-#btn-sair{
+#btn-sair {
     background: #e74c3c;
     color: white;
     border: none;
@@ -71,32 +94,31 @@ body{
     cursor: pointer;
 }
 
-/* slideshow */
-.galeria{
+/*Slidshow */
+.galeria {
     position: relative;
     text-align: center;
 }
-#foto-produto{
+#foto-produto {
     border-radius: 10px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
-.nav-galeria{
+.nav-galeria {
     margin-top: 15px;
 }
-.nav-galeria button{
+.nav-galeria button {
     padding: 10px 20px;
     font-size: 1.2rem;
     cursor: pointer;
 }
 
-.controles{
+.controles {
     background: #fff;
     padding: 20px;
     border-radius: 10px;
     min-width: 250px;
 }
-
-.controles button{
+.controles button {
     display: block;
     width: 100%;
     margin-bottom: 10px;
@@ -104,9 +126,8 @@ body{
     cursor: pointer;
 }
 
-/* ajuste Responsivo */
+/* Ajuste Responsivo */
 @media (max-width: 600px){
     .container-flex {flex-direction: column;}
     #foto-produto {width: 90%;}
-
 }
